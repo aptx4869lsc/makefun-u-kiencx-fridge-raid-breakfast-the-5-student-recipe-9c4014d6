@@ -10,9 +10,9 @@ function main(): void {
   try {
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(outputDir + "/entry.txt", line + "\n", "utf8");
-    console.log("wrote /output/entry.txt");
+    writeFileSync(outputDir + "/entry.json", JSON.stringify({ text: line, bytes: Buffer.byteLength(line, "utf8") }) + "\n", "utf8");
   } catch (err) {
-    console.error("failed to write entry:", err);
+    process.stderr.write(String(err) + "\n");
     process.exitCode = 1;
   }
 }
