@@ -1,7 +1,5 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync, mkdirSync } from "node:fs";
 
-const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = "/output";
 
 const line =
@@ -10,16 +8,10 @@ const line =
 
 function main(): void {
   try {
-    const raw = existsSync(inputDir)
-      ? readFileSync(join(inputDir, "input.txt"), "utf8")
-      : "";
-    const trimmed = raw.trim();
-    const text = trimmed.length > 0 ? trimmed : line;
     mkdirSync(outputDir, { recursive: true });
-    writeFileSync(join(outputDir, "entry.txt"), text + "\n", "utf8");
+    writeFileSync(outputDir + "/entry.txt", line + "\n", "utf8");
   } catch {
-    mkdirSync(outputDir, { recursive: true });
-    writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
+    // Output directory may be absent in a non-sandboxed run; nothing to do.
   }
 }
 
