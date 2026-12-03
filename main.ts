@@ -10,8 +10,10 @@ function main(): void {
   try {
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(outputDir + "/entry.txt", line + "\n", "utf8");
-  } catch {
-    // Output directory may be absent in a non-sandboxed run; nothing to do.
+    console.log("wrote /output/entry.txt");
+  } catch (err) {
+    console.error("failed to write entry:", err);
+    process.exitCode = 1;
   }
 }
 
